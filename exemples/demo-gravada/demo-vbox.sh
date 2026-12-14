@@ -106,6 +106,8 @@ espera_guestcontrol() {
 }
 
 te_ordre()     { command -v "$1" >/dev/null; }
+vbox_respon()  { timeout 30 VBoxManage list vms >/dev/null 2>&1; }  # VBoxSVC viu i sense bloquejos
+kvm_carregat() { grep -qE '^kvm_(intel|amd) ' /proc/modules; }
 vbox_72()      { [[ "$(printf '%s\n7.2.0\n' "$1" | sort -V | head -1)" == "7.2.0" ]]; }
 te_filtre()    { ffmpeg -hide_banner -filters 2>/dev/null | grep ' subtitles ' >/dev/null; }  # sense -q: evita SIGPIPE amb pipefail
 te_x264()      { ffmpeg -hide_banner -encoders 2>/dev/null | grep libx264 >/dev/null; }
@@ -121,6 +123,8 @@ comprova() {  # escriu ✔/✖ per a cada requisit; retorna el nombre de problem
   if te_ordre VBoxManage; then
     v=$(VBoxManage --version | cut -d r -f1)
     revisa "VirtualBox $v" "Cal VirtualBox 7.2 o posterior (tens $v)" vbox_72 "$v"
+    revisa "El servei de VirtualBox (VBoxSVC) respon" \
+      "VirtualBox no respon: tanca'l del tot i torna-ho a provar (annex de problemes)" vbox_respon
     ext=$(VBoxManage list extpacks | sed -n 's/^Version: *//p' | head -1)
     if [[ -n "$ext" && "$ext" != "$v" ]]; then
       echo "✖ L'Extension Pack és $ext i VirtualBox $v: actualitza'l o desinstal·la'l"; errors=$(( errors + 1 ))
@@ -137,6 +141,9 @@ comprova() {  # escriu ✔/✖ per a cada requisit; retorna el nombre de problem
   lliure=$(df -BG --output=avail "$WORK" | tail -1 | tr -dc '0-9')
   [[ "$EDICIO" == "desktop" ]] && cal=55
   revisa "Espai lliure: ${lliure} GB" "Calen ${cal} GB lliures a $WORK (n'hi ha ${lliure})" test "$lliure" -ge "$cal"
+  if kvm_carregat; then
+    echo "• KVM està carregat. Si la màquina no arrenca o la finestra es penja: sudo modprobe -r kvm_intel kvm (o kvm_amd)"
+  fi
   if VBoxManage showvminfo "$VM" >/dev/null 2>&1; then
     echo "• Ja existeix la màquina $VM (per gravar de nou: $0 --esborra --edicio $EDICIO)"
   fi
@@ -195,7 +202,9 @@ executa_ordres() {  # retorna el nombre d'ordres que han fallat
       sleep 2
     done
     rc=$(gexec "cat ${GD}/fet.$i" 2>/dev/null || echo "?")
-    if [[ "$rc" == "0" ]]; then ok "[$i] $ordre"; else echo "✖ [$i] $ordre → codi $rc"; errors=$(( errors + 1 )); fi
+    if [[ "$rc" == "0" ]]; then ok "[$i] $ordre"
+    elif [[ "$rc" == "124" && "$ordre" == timeout\ * ]]; then ok "[$i] $ordre (aturada pel timeout, prevista)"
+    else echo "✖ [$i] $ordre → codi $rc"; errors=$(( errors + 1 )); fi
     case "$ordre" in fastfetch) sleep 6 ;; *) sleep 3 ;; esac
   done
   return "$errors"
@@ -213,6 +222,9 @@ munta() {
 }
 
 # ---------- modes ----------
+if [[ "$MODE" != "comprova" ]] && ! vbox_respon; then
+  die "VirtualBox no respon (servei VBoxSVC). Tanca'l del tot: pkill -f VirtualBoxVM; pkill VBoxSVC; rm -rf /tmp/.vbox-\"\$USER\"-ipc — i torna-ho a provar. Si no n'hi ha prou, reinicia l'ordinador."
+fi
 case "$MODE" in
   comprova)
     if comprova; then ok "Tot a punt per gravar l'edició $EDICIO."; else die "Arregla el que hi ha marcat amb ✖."; fi
