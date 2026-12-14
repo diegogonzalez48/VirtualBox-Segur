@@ -16,14 +16,15 @@ Tots aquests problemes van sortir de debò en preparar aquesta guia (Ubuntu 26.0
 | L'Extension Pack surt `Usable: false` | VirtualBox s'ha actualitzat i el pack no | Reinstal·la'l de la mateixa versió o desinstal·la'l |
 | Vídeo massa llarg (18 min) | Esperes llargues a velocitat real | `munta_video.py` limita cada tram a 20 s; torna a muntar amb `--munta` |
 | La ruta de la ISO de les Guest Additions no existeix | Ruta donada de memòria | `dpkg -L virtualbox-7.2 \| grep -i additions` |
-| «Oracle VirtualBox is not responding», finestra negra amb `[Starting]` | La interfície gràfica de VirtualBox es bloqueja (sovint amb el gestor obert de fa estona o amb KVM carregat); la màquina pot estar funcionant per sota | Prem **Wait**, no **Force Quit**. Comprova-ho sense VirtualBox: `ls -l` del `.vdi` (ha de créixer) i el final de `Logs/VBox.log`. Grava amb `--headless`: el vídeo surt igual |
+| «Oracle VirtualBox is not responding», finestra negra amb `[Starting]` | La interfície gràfica de VirtualBox es bloqueja (sovint amb el gestor obert de fa estona o amb KVM carregat); la màquina pot estar funcionant per sota | Prem **Wait**, no **Force Quit**. Comprova-ho sense VirtualBox: `ls -l` del `.vdi` (ha de créixer) i el final de `Logs/VBox.log`. No gravis amb `--headless` (el vídeo surt negre, vegeu la fila següent): descarrega KVM, tanca el gestor de VirtualBox i torna-ho a provar amb finestra |
+| El vídeo surt **tot negre** | Amb `--type headless` i VMSVGA, VirtualBox 7.2.22 no grava cap fotograma (12 kB en 2 min; amb finestra, 9 MB) | Grava amb finestra. El guió ara s'atura si demanes `--headless` en gravar; `--headless` només serveix per a `--assaig` |
 | `VBoxManage list runningvms` es queda encallat | El servei VBoxSVC està bloquejat | Ctrl+C; fes servir `timeout 15 VBoxManage …` per vigilar la màquina |
 | `Failed to create the VirtualBox object!` · `NS_ERROR_FAILURE` · «the VirtualBox COM server is not running» | Han quedat processos de VirtualBox o el canal IPC a `/tmp` després de matar-los a mà | `pkill -9 -f VirtualBoxVM; pkill -9 VBoxSVC; pkill -9 VBoxXPCOMIPCD; rm -rf /tmp/.vbox-"$USER"-ipc` i `timeout 30 VBoxManage list vms`. Si no, reinicia. El guió ara ho detecta i s'atura amb aquest missatge |
 | `--esborra` diu «No existeix la màquina» però la carpeta hi és | VBoxSVC no responia (vegeu la fila anterior) | Arregla VBoxSVC i torna a fer `--esborra` |
 | La màquina no arrenca o la finestra es penja amb `kvm_intel` carregat | KVM i VirtualBox es disputen VT-x | `sudo modprobe -r kvm_intel kvm` (o `kvm_amd`) abans de començar; `--comprova` avisa si KVM està carregat |
 | `showvminfo`: `Unknown option: --machine-readable` | Cada subordre l'escriu diferent | `showvminfo … --machinereadable`; en canvi, `unattended detect … --machine-readable` |
 
-**Vigilar una gravació `--headless`** (en un altre terminal, sense obrir cap finestra):
+**Vigilar la màquina sense dependre de la finestra de VirtualBox** (en un altre terminal):
 
 ```bash
 watch -n 30 '
