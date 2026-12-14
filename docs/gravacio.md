@@ -15,7 +15,7 @@ La gravació comença quan engegues la màquina i s'acaba quan s'atura. El fitxe
 `gravacio-screen0.webm`. Els avisos de la finestra de VirtualBox (com «Mouse integration») **no** surten.
 
 !!! warning "Cal la finestra oberta"
-    Amb VirtualBox 7.2.22 i el controlador VMSVGA, si la màquina s'engega amb `--type headless` la gravació
+    Amb VirtualBox 7.2.22 (provat amb els controladors VMSVGA i VBoxSVGA), si la màquina s'engega amb `--type headless` la gravació
     surt **tota negra** (en una prova de 2 minuts: 12 kB sense finestra, 9 MB amb finestra). Grava sempre
     amb `--type gui`; `demo-vbox.sh` rebutja `--headless` quan grava.
 

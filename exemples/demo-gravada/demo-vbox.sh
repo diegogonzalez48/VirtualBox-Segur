@@ -53,7 +53,7 @@ while (( $# )); do
   shift
 done
 if [[ "$START_MODE" == "headless" && "$MODE" == "grava" ]]; then
-  die "Amb --headless la gravació surt negra (VirtualBox 7.2 + VMSVGA només grava si hi ha finestra). Grava sense --headless; fes-lo servir només amb --assaig."
+  die "Amb --headless la gravació surt negra (VirtualBox 7.2 només grava si hi ha finestra, amb VMSVGA i amb VBoxSVGA). Grava sense --headless; fes-lo servir només amb --assaig."
 fi
 [[ "$EDICIO" == "server" || "$EDICIO" == "desktop" ]] || die "--edicio ha de ser server o desktop"
 [[ "$UBU_VER" =~ ^[0-9]{2}\.[0-9]{2}$ ]] || die "Versió d'Ubuntu no vàlida: $UBU_VER"
