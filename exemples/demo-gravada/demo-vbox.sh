@@ -18,7 +18,7 @@
 #   --nom NOM                 nom de la màquina (per defecte: demo-server / demo-escriptori)
 #   --clau FITXER             fitxer amb la contrasenya de la màquina (per defecte: $DEMO_DIR/clau-NOM)
 #   --locale es_ES            idioma de la instal·lació (per defecte: es_ES)
-#   --headless                sense obrir la finestra de la màquina
+#   --headless                sense obrir la finestra (només amb --assaig: gravant, el vídeo surt negre)
 # Variables:  DEMO_DIR (per defecte: ~/demo-vbox)
 #
 # No fa servir sudo a l'amfitrió i no toca cap altra màquina virtual.
@@ -52,6 +52,9 @@ while (( $# )); do
   esac
   shift
 done
+if [[ "$START_MODE" == "headless" && "$MODE" == "grava" ]]; then
+  die "Amb --headless la gravació surt negra (VirtualBox 7.2 + VMSVGA només grava si hi ha finestra). Grava sense --headless; fes-lo servir només amb --assaig."
+fi
 [[ "$EDICIO" == "server" || "$EDICIO" == "desktop" ]] || die "--edicio ha de ser server o desktop"
 [[ "$UBU_VER" =~ ^[0-9]{2}\.[0-9]{2}$ ]] || die "Versió d'Ubuntu no vàlida: $UBU_VER"
 [[ "$LOCALE" =~ ^[a-z]{2}_[A-Z]{2}$ ]] || die "Locale no vàlid: $LOCALE"
