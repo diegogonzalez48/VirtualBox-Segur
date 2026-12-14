@@ -1,0 +1,14 @@
+site/
+.venv/
+__pycache__/
+.cache/
+
+# Mai al repositori: imatges, màquines, gravacions ni contrasenyes
+*.iso
+*.vdi
+*.webm
+*.mp4
+*.srt
+demo-vbox/
+clau-*
+clave*

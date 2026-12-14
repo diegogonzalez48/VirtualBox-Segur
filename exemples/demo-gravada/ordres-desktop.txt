@@ -1,0 +1,12 @@
+# Ordres de la demo (edició desktop). Una per línia:  velocitat|explicació|ordre
+#  - velocitat: quantes vegades s'accelera aquest tram al vídeo (1 = temps real)
+#  - l'ordre s'executa DINS la màquina amb l'usuari de la demo; sense cometes simples
+#  - les línies que comencen per # i les buides no compten
+3|Actualitza la llista de paquets d'Ubuntu.|sudo apt update
+4|Instal·la programes dels repositoris oficials.|sudo apt install -y git htop curl fastfetch
+1|Resum del sistema instal·lat.|fastfetch
+1|Comprova que els programes responen.|git --version && curl --version | head -n 1
+1|Les Guest Additions de VirtualBox estan carregades al nucli.|lsmod | grep vbox
+1|Des de dins, la màquina pregunta a VirtualBox la seva versió.|sudo VBoxControl --nologo guestproperty get /VirtualBox/HostInfo/VBoxVer
+1|Monitor de processos durant uns segons.|timeout --foreground -s INT 8 htop
+1|Rebutja la telemetria d'Ubuntu (Ubuntu Insights).|ubuntu-insights consent -s=false && ubuntu-insights consent linux ubuntu_desktop_provision -s=false
