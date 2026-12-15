@@ -49,7 +49,7 @@ reiniciar. Espera que `guestcontrol` respongui (capítol 4) i després `cloud-in
 
 | Convidat | Resultat |
 | --- | --- |
-| Ubuntu 26.04 i 26.04.1 Server | ✔ S'instal·la sol amb les Guest Additions 7.2.22 i 7.2.24 |
+| Ubuntu 26.04.1 Server (i la 26.04 d'abril) | ✔ S'instal·la sol amb les Guest Additions 7.2.22 i 7.2.24 |
 | Ubuntu 26.04.1 Desktop | ✔ S'instal·la sol amb les Guest Additions 7.2.22 i 7.2.24 |
 | `unattended detect` amb la ISO 26.04 | ✖ `NS_ERROR_NOT_IMPLEMENTED`; no impedeix la instal·lació |
 
