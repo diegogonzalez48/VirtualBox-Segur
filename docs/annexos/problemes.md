@@ -23,6 +23,7 @@ Tots aquests problemes van sortir de debò en preparar aquesta guia (Ubuntu 26.0
 | `--esborra` diu «No existeix la màquina» però la carpeta hi és | VBoxSVC no responia (vegeu la fila anterior) | Arregla VBoxSVC i torna a fer `--esborra` |
 | La màquina no arrenca o la finestra es penja amb `kvm_intel` carregat | KVM i VirtualBox es disputen VT-x | `sudo modprobe -r kvm_intel kvm` (o `kvm_amd`) abans de començar; `--comprova` avisa si KVM està carregat |
 | `showvminfo`: `Unknown option: --machine-readable` | Cada subordre l'escriu diferent | `showvminfo … --machinereadable`; en canvi, `unattended detect … --machine-readable` |
+| La demo server va fer servir la ISO 26.04 i no la 26.04.1 | `sort -V` sobre la línia sencera del `SHA256SUMS` ordena pel hash, no pel nom | Ordenar només el nom del fitxer (`sed 's/^.*[ *]//' \| sort -V`); corregit al guió |
 
 **Vigilar la màquina sense dependre de la finestra de VirtualBox** (en un altre terminal):
 
