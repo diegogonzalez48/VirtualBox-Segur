@@ -4,7 +4,7 @@
 
 | Peça | Versió (desembre de 2026) | Notes |
 | --- | --- | --- |
-| VirtualBox | **7.2.22** (20/10/2026) | Branca 7.2 amb suport; la 7.1 ja no en té |
+| VirtualBox | **7.2.24** (desembre de 2026) | Branca 7.2 amb suport; la 7.1 ja no en té. Guia provada amb la 7.2.22 |
 | Ubuntu (amfitrió i convidat) | **26.04.1 LTS** | Suport estàndard fins al 2031 |
 | Extension Pack | La mateixa que VirtualBox | Opcional; llicència PUEL a part |
 
@@ -34,7 +34,7 @@ sudo apt update && sudo apt install virtualbox-7.2
 Comprova què tens i d'on ve:
 
 ```bash
-VBoxManage --version                       # p. ex. 7.2.22r175245 (sense «_Ubuntu»: és la d'Oracle)
+VBoxManage --version                       # p. ex. 7.2.24r175303 (sense «_Ubuntu»: és la d'Oracle)
 apt-cache policy virtualbox-7.2            # «Installed» i «Candidate» han de coincidir
 cat /etc/apt/sources.list.d/virtualbox.list   # ha de portar signed-by=
 ```

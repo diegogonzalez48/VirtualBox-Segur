@@ -60,7 +60,7 @@ Aquest repositori comparteix la plantilla de manteniment amb Vagrant-Segur, MP07
 
 | Component | Versió fixada | Fi de suport |
 | --- | --- | --- |
-| VirtualBox (contingut) | 7.2.22 | Branca 7.2 amb suport; sense data de fi publicada |
+| VirtualBox (contingut) | 7.2.24 (provat amb 7.2.22) | Branca 7.2 amb suport; sense data de fi publicada |
 | Ubuntu (contingut) | 26.04.1 LTS | Suport estàndard fins al 2031 |
 | Zensical (generador) | 0.1.5 (beta, MIT) | sense data; manté `mkdocs.yml` |
 | Python (CI) | 3.14 | 31/10/2030 |
