@@ -47,7 +47,7 @@ jobs:
 
       # ShellCheck dels repositoris d'Ubuntu; falla amb qualsevol avís.
       - run: sudo apt-get update -q && sudo apt-get install -y -q shellcheck
-      - run: shellcheck exemples/demo-gravada/demo-vbox.sh exemples/demo-gravada/guest/*.sh
+      - run: shellcheck exemples/demo-gravada/demo-vbox.sh exemples/demo-gravada/guest/*.sh exemples/manteniment/*.sh
       - run: python3 -m py_compile exemples/demo-gravada/eines/munta_video.py
 
   links:
