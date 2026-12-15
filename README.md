@@ -9,7 +9,7 @@ Guia pràctica per fer servir **VirtualBox 7.2** des de la **línia d'ordres** i
 | Part | Contingut |
 | --- | --- |
 | [Comença aquí](docs/installacio.md) | Instal·lació segura de VirtualBox 7.2, VBoxManage, instal·lació desatesa d'Ubuntu |
-| [Aprèn a fons](docs/guestcontrol.md) | guestcontrol, gravació i vídeo amb subtítols, seguretat |
+| [Aprèn a fons](docs/guestcontrol.md) | guestcontrol, gravació i vídeo amb subtítols, seguretat, [mantenir-ho al dia](docs/manteniment.md) |
 | [Lab](docs/laboratoris/demo-gravada.md) | Demo gravada i subtitulada d'Ubuntu 26.04 Server i Desktop |
 | [Annexos](docs/annexos/xuleta.md) | Xuleta d'ordres i resolució de problemes |
 

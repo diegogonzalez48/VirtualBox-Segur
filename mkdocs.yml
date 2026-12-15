@@ -44,6 +44,7 @@ nav:
       - "4 · guestcontrol: ordres dins la màquina": guestcontrol.md
       - "5 · Gravació i vídeo amb subtítols": gravacio.md
       - "6 · Seguretat": seguretat.md
+      - "7 · Mantenir al dia VirtualBox i les extensions": manteniment.md
   - "Laboratori":
       - "Lab · Demo gravada (server i desktop)": laboratoris/demo-gravada.md
   - Annexos:

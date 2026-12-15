@@ -19,3 +19,7 @@
 | Gravar la pantalla | `VBoxManage modifyvm M --recording=on --recording-file=…` |
 | Extension Pack | `VBoxManage list extpacks` |
 | Esborrar màquina i disc | `VBoxManage unregistervm M --delete` |
+| Hi ha versió nova? | `sudo apt update && apt-cache policy virtualbox-7.2` |
+| Estat de tot (amfitrió, Extension Pack, màquines) | `exemples/manteniment/estat-virtualbox.sh` |
+| Actualitzar les Guest Additions d'una màquina | `VBoxManage guestcontrol M updatega --username=U --passwordfile=F --wait-ready --verify --reboot` |
+| Recompilar els mòduls del nucli | `sudo /sbin/vboxconfig` |

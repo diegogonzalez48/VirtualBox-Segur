@@ -32,6 +32,7 @@ professional en ciberseguretat. Curs 2026-27.
 | 4 | [guestcontrol](guestcontrol.md) | Executar ordres i copiar fitxers dins la màquina | 30 min |
 | 5 | [Gravació](gravacio.md) | Gravar la pantalla de la màquina i muntar un vídeo amb subtítols | 30 min |
 | 6 | [Seguretat](seguretat.md) | Model d'amenaces i llista de comprovació | 20 min |
+| 7 | [Manteniment](manteniment.md) | VirtualBox, Extension Pack i Guest Additions sempre al dia | 15 min |
 | Lab | [Demo gravada](laboratoris/demo-gravada.md) | Tot junt: vídeo d'una instal·lació completa, server i desktop | 1-2 h |
 
 ## Requisits
