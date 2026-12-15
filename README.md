@@ -32,8 +32,8 @@ cd VirtualBox-Segur/exemples/demo-gravada
 | `guest/` | El que s'executa dins la màquina: terminal de la demo i preparació |
 | `eines/munta_video.py` | Munta el vídeo i els subtítols amb ffmpeg (només biblioteca estàndard) |
 
-**Provat a:** Ubuntu 26.04.1 LTS + GNOME 50 + VirtualBox 7.2.22, amb convidats Ubuntu 26.04.1 Server i
-Desktop. **No provat:** altres distribucions amfitriones, VirtualBox anteriors a la 7.2 i convidats que no
+**Provat a:** Ubuntu 26.04.1 LTS + GNOME 50 + VirtualBox 7.2.24 (15/12/2026): les dues demos (Desktop
+26.04.1 i Server 26.04) gravades **sense cap error a la primera**, 2,6 i 2,2 min de vídeo. Abans, amb la 7.2.22. **No provat:** altres distribucions amfitriones, VirtualBox anteriors a la 7.2 i convidats que no
 siguin Ubuntu.
 
 ## Web

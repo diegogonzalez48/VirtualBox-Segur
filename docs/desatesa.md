@@ -45,12 +45,12 @@ VBoxManage guestproperty get prova /VirtualBox/GuestAdd/Version    # Value: 7.2.
 Però **encara no està llest**: a la primera arrencada, cloud-init crea l'usuari i les claus SSH i pot
 reiniciar. Espera que `guestcontrol` respongui (capítol 4) i després `cloud-init status --wait`.
 
-## Què hem comprovat (Ubuntu 26.04 amfitrió, VirtualBox 7.2.22)
+## Què hem comprovat (Ubuntu 26.04 amfitrió, VirtualBox 7.2.22 i 7.2.24)
 
 | Convidat | Resultat |
 | --- | --- |
-| Ubuntu 26.04.1 Server | ✔ S'instal·la sol amb les Guest Additions 7.2.22 |
-| Ubuntu 26.04.1 Desktop | ✔ S'instal·la sol amb les Guest Additions 7.2.22 |
+| Ubuntu 26.04 i 26.04.1 Server | ✔ S'instal·la sol amb les Guest Additions 7.2.22 i 7.2.24 |
+| Ubuntu 26.04.1 Desktop | ✔ S'instal·la sol amb les Guest Additions 7.2.22 i 7.2.24 |
 | `unattended detect` amb la ISO 26.04 | ✖ `NS_ERROR_NOT_IMPLEMENTED`; no impedeix la instal·lació |
 
 Si `detect` falla, tria el tipus de sistema tu mateix (`VBoxManage list ostypes`).

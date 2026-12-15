@@ -277,9 +277,10 @@ if [[ "$MODE" == "grava" ]]; then
   # ISO oficial, verificada amb SHA-256
   SUMS="${ISO_DIR}/SHA256SUMS-${UBU_VER}"
   curl -fsSL --proto '=https' --tlsv1.2 -o "$SUMS" "${UBU_URL}/SHA256SUMS"
-  linia=$(grep -E " \\*?ubuntu-${UBU_VER/./\\.}(\\.[0-9]+)?-${ISO_TIPUS}-amd64\\.iso\$" "$SUMS" | sort -V | tail -1) \
-    || die "No trobo la ISO ${ISO_TIPUS} a SHA256SUMS."
-  ISO_NAME="${linia##*[ *]}"
+  # Es tria pel NOM del fitxer (sort -V sobre la línia sencera ordenaria pel hash!)
+  ISO_NAME=$(grep -E " \\*?ubuntu-${UBU_VER/./\\.}(\\.[0-9]+)?-${ISO_TIPUS}-amd64\\.iso\$" "$SUMS" \
+    | sed 's/^.*[ *]//' | sort -V | tail -1 || true)
+  [[ -n "$ISO_NAME" ]] || die "No trobo la ISO ${ISO_TIPUS} a SHA256SUMS."
   ISO="${ISO_DIR}/${ISO_NAME}"
   verifica() { (cd "$ISO_DIR" && grep -E "[ *]${ISO_NAME//./\\.}\$" "$(basename "$SUMS")" | sha256sum -c --status); }
   if [[ -f "$ISO" ]] && verifica; then
