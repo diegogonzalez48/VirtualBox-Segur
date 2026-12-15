@@ -13,6 +13,8 @@ VBoxManage guestcontrol prova run --username=demo --passwordfile="$HOME/clau-pro
 !!! warning "A la 7.2 no es repeteix el nom del programa"
     Després de `--` van **només els arguments**. Si escrius `-- sh -c 'ordre'`, el shell rep `sh` com a
     nom de fitxer i falla amb `/bin/sh: 0: cannot open sh: No such file`. Correcte: `--exe=/bin/sh -- -c 'ordre'`.
+    El manual ho confirma: el nom del programa (argv[0]) té la seva pròpia opció, `--arg0=nom`
+    (*User Guide 7.2*, apartat 15.24.2.4).
 
 ## Copiar fitxers
 
