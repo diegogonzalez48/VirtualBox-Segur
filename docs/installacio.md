@@ -4,7 +4,7 @@
 
 | Peça | Versió (desembre de 2026) | Notes |
 | --- | --- | --- |
-| VirtualBox | **7.2.24** (desembre de 2026) | Branca 7.2 amb suport; la 7.1 ja no en té. Guia provada amb la 7.2.22 |
+| VirtualBox | **7.2.24** (15/12/2026, correccions de seguretat) | Branca 7.2 amb suport; la 7.1 ja no en té. Guia provada amb la 7.2.22 |
 | Ubuntu (amfitrió i convidat) | **26.04.1 LTS** | Suport estàndard fins al 2031 |
 | Extension Pack | La mateixa que VirtualBox | Opcional; llicència PUEL a part |
 
@@ -51,6 +51,16 @@ VBoxManage list extpacks
   versió diferent i deixa de funcionar (`Usable: false`) fins que el tornes a instal·lar.
 - A la 7.2 només hi ha la integració amb Oracle Cloud i la ROM d'arrencada per xarxa (PXE).
 - Té una llicència pròpia (PUEL), diferent de la de VirtualBox.
+
+Si el necessites, instal·la'l **verificat** i de la mateixa versió (exemple per a la 7.2.24):
+
+```bash
+V=7.2.24; cd "$(mktemp -d)"
+curl -fLO --proto '=https' "https://download.virtualbox.org/virtualbox/$V/SHA256SUMS"
+curl -fLO --proto '=https' "https://download.virtualbox.org/virtualbox/$V/Oracle_VirtualBox_Extension_Pack-$V.vbox-extpack"
+sha256sum -c --ignore-missing SHA256SUMS          # ha de dir: OK
+sudo VBoxManage extpack install --replace "Oracle_VirtualBox_Extension_Pack-$V.vbox-extpack"
+```
 
 Si no fas servir ni Oracle Cloud ni PXE, desinstal·la'l (es pot tornar a posar quan vulguis):
 
