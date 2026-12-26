@@ -42,5 +42,5 @@ professional en ciberseguretat. Curs 2026-27.
 - Connexió a Internet per baixar la ISO i els paquets.
 
 !!! note "Llicència i autoria"
-    Material docent de Diego González (curs 2026-27). Les marques citades són dels seus propietaris.
+    Material docent de Diego González (curs 2026-27), amb llicència [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca). Les marques citades són dels seus propietaris.
     VirtualBox és de Oracle; Ubuntu és una marca de Canonical.

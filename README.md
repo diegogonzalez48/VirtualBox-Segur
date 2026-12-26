@@ -78,3 +78,5 @@ versió de VirtualBox, si `unattended detect` ja reconeix la ISO, la llista d'or
 
 **Seguretat del repositori**: el `.gitignore` exclou ISOs, discos, gravacions, vídeos i fitxers `clau-*`.
 Les contrasenyes de les màquines no han d'arribar mai a Git.
+
+Contingut: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca).
