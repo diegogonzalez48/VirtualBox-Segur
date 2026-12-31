@@ -50,5 +50,15 @@ ok "SHA-256 correcte."
 
 confirma "S'instal·larà l'Extension Pack $v (abans: ${ext_v:-cap}) amb sudo. Continuo?" || die "Cancel·lat."
 sudo VBoxManage extpack install --replace "${tmp}/${FITXER}"
+
+# VBoxSVC recorda la llista antiga fins que passa uns 5 s sense ús: cal esperar SENSE preguntar-li res.
+echo "• Comprovant la instal·lació (uns segons)…"
+for _ in 1 2 3; do
+  sleep 7
+  ext_v=$(VBoxManage list extpacks | sed -n 's/^Version: *//p' | head -1)
+  if [[ "$ext_v" == "$v" ]]; then break; fi
+done
+[[ "$ext_v" == "$v" ]] \
+  || die "Instal·lat, però VirtualBox encara no el mostra. Tanca VirtualBox i mira: VBoxManage list extpacks"
 VBoxManage list extpacks | grep -E '^(Version|Usable):'
 ok "Fet."
