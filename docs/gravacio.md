@@ -27,7 +27,8 @@ El guió apunta en un fitxer quan comença cada pas (`segons<TAB>velocitat<TAB>t
 1. Talla la gravació en trams, un per pas (`trim`).
 2. Accelera cada tram segons la seva velocitat (`setpts`), però cap subtítol dura menys de 4 s ni més de 20 s.
 3. Hi afegeix una pantalla inicial amb les ordres executades a l'amfitrió.
-4. Ho uneix (`concat`), hi crema els subtítols (`subtitles`, amb libass) i ho codifica en H.264.
+4. Ho uneix (`concat`) i afegeix una franja negra a sota (`pad`), perquè els subtítols no tapin el terminal.
+5. Hi crema els subtítols (`subtitles`, amb libass) i ho codifica en H.264.
 
 !!! tip "Una trampa de Bash: `grep -q` amb `pipefail`"
     `ffmpeg -filters | grep -q subtitles` pot fallar encara que el filtre hi sigui: `grep -q` acaba abans
