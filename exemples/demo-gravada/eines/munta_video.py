@@ -8,6 +8,9 @@ Llegeix de la carpeta de sortida:
   intro.txt    (opcional) text de la pantalla inicial
 i hi escriu subtitols.srt i demo.mp4.
 
+Els subtítols van en una franja negra sota la imatge, perquè no tapin el terminal: el vídeo final és
+un 20 % més alt que la gravació (1280x800 → 1280x960).
+
 Cada tram s'accelera segons la seva velocitat, però cada subtítol queda com a mínim 4 s en pantalla
 i com a màxim 20 s (les esperes llargues s'acceleren soles). Només fa servir la biblioteca estàndard
 de Python i ffmpeg (amb libass i libx264). No fa servir cap intèrpret d'ordres (shell).
@@ -18,6 +21,7 @@ import sys
 
 INTRO_S = 14.0
 MIN_S, MAX_S = 4.0, 20.0
+FRANJA = 0.20  # alçada de la franja dels subtítols, respecte a l'alçada de la imatge
 
 
 def ts(s: float) -> str:
@@ -82,8 +86,10 @@ def main() -> None:
         entrades = "[intro]" + entrades
         n += 1
     filtre.append(f"{entrades}concat=n={n}:v=1:a=0[c]")
-    filtre.append("[c]subtitles=subtitols.srt:force_style='FontName=DejaVu Sans,FontSize=16,"
-                  "Outline=2,MarginV=18'[o]")
+    franja = 2 * round(h * FRANJA / 2)  # parell: ho demana yuv420p
+    filtre.append(f"[c]pad={w}:{h + franja}:0:0:black,"
+                  "subtitles=subtitols.srt:force_style='FontName=DejaVu Sans,FontSize=12,"
+                  "Outline=0,Shadow=0,MarginV=6'[o]")
     ordre += ["-filter_complex", ";".join(filtre), "-map", "[o]", "-c:v", "libx264",
               "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
               "-movflags", "+faststart", "demo.mp4"]
