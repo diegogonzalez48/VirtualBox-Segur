@@ -9,10 +9,7 @@ professional en ciberseguretat. Curs 2026-27.
     executar-hi ordres des de fora amb `guestcontrol` i gravar-ho tot en un vídeo amb subtítols.
     Tot amb un sol guió que es pot llegir, revisar i tornar a executar.
 
-```text
- VBoxManage createvm ─► unattended install ─► Guest Additions ─► guestcontrol ─► gravació ─► vídeo
- (màquina buida)        (Ubuntu desatès)      (integració)        (ordres dins)    (webm)      (mp4 + subtítols)
-```
+[![Crear la màquina, instal·lar-la sola, Guest Additions, guestcontrol i gravació](assets/images/cami-maquina.svg){ width="800" loading=lazy }](assets/images/cami-maquina.svg)
 
 ## Per què des de la seguretat
 
