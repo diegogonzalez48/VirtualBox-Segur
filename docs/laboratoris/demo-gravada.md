@@ -60,15 +60,7 @@ Cada edició té la seva llista. Format: `velocitat|explicació|ordre` (sense co
 
 ## 5. Com funciona per dins
 
-```text
- amfitrió                                             màquina (convidat)
- ─────────                                            ──────────────────
- demo-vbox.sh ── guestcontrol copyto ─────────────►  /tmp/demo/ (ordres.txt, executa.sh…)
-              ── guestcontrol run prepara-*.sh ──►  sudo temporal + terminal visible
-              ── "echo 3 > /tmp/demo/cua" ───────►  executa.sh tecleja i executa la línia 3
-              ◄─ "test -f /tmp/demo/fet.3" ───────  codi de sortida de l'ordre
- passos.tsv (hora de cada pas) ─► munta_video.py ─► demo.mp4 amb subtítols
-```
+[![L'amfitrió envia un número de línia, la màquina l'executa i torna el codi de sortida](../assets/images/demo-per-dins.svg){ width="800" loading=lazy }](../assets/images/demo-per-dins.svg)
 
 - L'amfitrió **no envia ordres arbitràries**: només el número de línia d'un fitxer que és al repositori.
 - El terminal de la demo s'obre com a servei de l'usuari: `systemd-run --user` a l'escriptori

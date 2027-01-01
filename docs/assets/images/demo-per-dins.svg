@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Com es grava una demostració sense tocar el teclat</title>
+<desc id="d">L&#x27;amfitrió copia els fitxers a la màquina, obre un terminal i, per a cada pas, envia només un número de línia. La màquina executa aquella línia i deixa el resultat en un fitxer. Amb l&#x27;hora de cada pas es munta el vídeo amb subtítols.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker><marker id="f00695c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00695c"/></marker><marker id="f0b57a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b57a4"/></marker><marker id="fa34700" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a34700"/></marker></defs>
+<rect x="1" y="1" width="798" height="468" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Com es grava una demostració sense tocar el teclat</text>
+<rect x="90" y="75" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="94" y="79" width="32" height="19" fill="#fff"/><path d="M106 102h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="110" y="136" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">Amfitrió</text>
+<text x="110" y="154" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">demo-vbox.sh</text>
+<rect x="670" y="75" width="40" height="27" rx="3" fill="#00695c"/><rect x="674" y="79" width="32" height="19" fill="#fff"/><path d="M686 102h8v5h7v4h-22v-4h7z" fill="#00695c"/>
+<text x="690" y="136" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">Màquina virtual</text>
+<text x="690" y="154" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">executa.sh</text>
+<polyline points="110,164 110,348" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="690,164 690,348" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="112,188 686,188" fill="none" stroke="#0b57a4" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f0b57a4)"/>
+<rect x="324.0" y="175.1" width="152" height="23.8" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="400" y="191.9" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="600">copia els fitxers</text>
+<circle cx="146" cy="188" r="13" fill="#0b57a4"/>
+<text x="146" y="193" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="400" y="214" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">ordres.txt, executa.sh</text>
+<polyline points="112,234 686,234" fill="none" stroke="#0b57a4" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f0b57a4)"/>
+<rect x="364.0" y="221.1" width="72" height="23.8" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="400" y="237.9" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="600">prepara</text>
+<circle cx="146" cy="234" r="13" fill="#0b57a4"/>
+<text x="146" y="239" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="400" y="260" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">sudo temporal i terminal visible</text>
+<polyline points="112,280 686,280" fill="none" stroke="#a34700" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#fa34700)"/>
+<rect x="316.0" y="267.1" width="168" height="23.8" rx="6" fill="#ffffff" stroke="#a34700" stroke-width="1.2"/>
+<text x="400" y="283.9" font-size="14" fill="#a34700" text-anchor="middle" font-weight="600">escriu «3» a la cua</text>
+<circle cx="146" cy="280" r="13" fill="#a34700"/>
+<text x="146" y="285" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="400" y="306" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">només un número, mai una ordre</text>
+<polyline points="688,326 114,326" fill="none" stroke="#00695c" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="280.5" y="313.1" width="239" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="400" y="329.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">fet.3 amb el codi de sortida</text>
+<circle cx="654" cy="326" r="13" fill="#00695c"/>
+<text x="654" y="331" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="400" y="352" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">0 vol dir que ha anat bé</text>
+<rect x="109.99999999999999" y="358.0" width="166.66666666666666" height="52" rx="9" fill="#f1f5f6" stroke="#48606a" stroke-width="1.8"/>
+<text x="193.33333333333331" y="380.25" font-size="15" fill="#48606a" text-anchor="middle" font-weight="700">passos.tsv</text>
+<text x="193.33333333333331" y="399.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">hora de cada pas</text>
+<rect x="316.6666666666667" y="358.0" width="166.66666666666666" height="52" rx="9" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.8"/>
+<text x="400.0" y="380.25" font-size="15" fill="#6a3d9a" text-anchor="middle" font-weight="700">munta_video.py</text>
+<text x="400.0" y="399.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">retalla i subtitula</text>
+<polyline points="278.66666666666663,384 314.6666666666667,384" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="523.3333333333333" y="358.0" width="166.66666666666666" height="52" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="606.6666666666666" y="380.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">demo.mp4</text>
+<text x="606.6666666666666" y="399.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">amb subtítols</text>
+<polyline points="485.3333333333333,384 521.3333333333333,384" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="28" y="416" width="744" height="40" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="440" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Va per guestcontrol: no cal xarxa ni SSH. Calen les Guest Additions i un compte de la màquina.</text>
+</svg>
